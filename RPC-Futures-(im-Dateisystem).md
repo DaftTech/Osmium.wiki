@@ -1,0 +1,3 @@
+Jeder Dateisystemaufruf in Osmium ist non-blocking. Man erhält bei `fRead`, `fWrite`, `fCall` und `fModify` eine `FUTURE` zurück, welche man per `rpc_check_future(FUTURE)` auf Abschluss testen kann.
+Trotz dieses non-blocking Mechanismus bleibt allerdings die Reihenfolge aller Calls an einen Treiber erhalten.
+Es ist also gültig, beliebig viele `fWrite` calls an einen Treiber zu senden, und dann per `rpc_check_future(0)` auf die Abarbeitung aller `FUTURE`s zu warten. Dennoch sollte beachtet werden, dass der Kernel nicht versichert, dass ein Aufruf an einen Treiber erfolgreich beendet wird, die `struct driver_data` Objekte müssen daher auch bei dieser Methode einzeln verifiziert werden.
