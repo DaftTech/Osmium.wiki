@@ -1,7 +1,7 @@
 Aufrufe an eine einzelne Resource/Datei erfolgen mit `fRead`, `fWrite `und `fModify`.
 
 `fRead/Write/Modify(char* path, struct driver_data* (PAGE!!))`
-Die Aufrufe für diese Funktionen bestehen aus einem `char* path` und einem `struct driver_data*` welcher mit **palloc()** als ganze Page alloziert werden muss. Diese struct driver_data Page wird vom Kernel in den Zieltreiber gemappt, damit dieser direkt darauf schreiben kann. Längenparameter und Daten sind vor dem Aufruf im `struct driver_data*` zu setzen.
+Die Aufrufe für diese Funktionen bestehen aus einem `char* path` und einem `struct driver_data*` welcher mit `palloc()` als ganze Page alloziert werden muss. Diese struct driver_data Page wird vom Kernel in den Zieltreiber gemappt, damit dieser direkt darauf schreiben kann. Längenparameter und Daten sind vor dem Aufruf im `struct driver_data*` zu setzen.
 
 Aufrufe an einen Treiber mit `fCall`
 
